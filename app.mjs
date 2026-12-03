@@ -288,6 +288,58 @@ function renderSources() {
     sourceGroup(people.length + " people profiles", peopleSources));
 }
 
+const study = byId("study");
+const studySearch = byId("study-search");
+const studyButtons = [...study.querySelectorAll("[data-study]")];
+let studyMode = "companies";
+
+function searchable(text) {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}
+
+function renderStudy() {
+  const isCompany = studyMode === "companies";
+  const query = searchable(studySearch.value.trim());
+  const entries = (isCompany ? companies : people).map(entry => ({
+    name: entry.name,
+    detail: isCompany ? entry.description : entry.role + " · " + companiesById.get(entry.company).name,
+    image: isCompany ? "logos/" + entry.logo : "portraits/" + entry.portrait,
+    source: entry.source,
+  })).filter(entry => searchable(entry.name + " " + entry.detail).includes(query))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  byId("study-count").textContent = entries.length ? entries.length + " matching profiles" : "No matching profiles";
+  byId("study-cards").replaceChildren(...entries.map(entry => {
+    const card = document.createElement("article");
+    card.className = "study-card";
+    const photo = document.createElement("img");
+    photo.src = "./assets/" + entry.image;
+    photo.alt = "";
+    photo.loading = "lazy";
+    const content = document.createElement("div");
+    const title = document.createElement("h3");
+    title.textContent = entry.name;
+    const detail = document.createElement("p");
+    detail.textContent = entry.detail;
+    content.append(title, detail, link("Source", entry.source));
+    card.append(photo, content);
+    return card;
+  }));
+}
+
+byId("open-study").addEventListener("click", () => {
+  renderStudy();
+  study.showModal();
+});
+studySearch.addEventListener("input", renderStudy);
+for (const button of studyButtons) {
+  button.addEventListener("click", () => {
+    studyMode = button.dataset.study;
+    for (const option of studyButtons) option.setAttribute("aria-pressed", option === button);
+    renderStudy();
+  });
+}
+
 const modeButtons = [...document.querySelectorAll("[data-mode]")];
 for (const button of modeButtons) {
   button.addEventListener("click", () => {
@@ -303,7 +355,7 @@ byId("play-again").addEventListener("click", () => startRound(buildDeck(mode), t
 review.addEventListener("click", () => startRound(shuffled(missed), true));
 byId("open-sources").addEventListener("click", () => sources.showModal());
 document.addEventListener("keydown", event => {
-  if (event.repeat || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || sources.open || !results.hidden) return;
+  if (event.repeat || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || sources.open || study.open || !results.hidden) return;
   if (!answered && /^[1-4]$/.test(event.key)) {
     event.preventDefault();
     submitAnswer(question.choices[Number(event.key) - 1].value);

@@ -16,7 +16,10 @@
       <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       ACC <span>FACES</span>
     </a>
-    <button class="text-button" id="open-sources" type="button">Sources &amp; coverage</button>
+    <nav class="site-nav" aria-label="Game resources">
+      <button class="secondary" id="open-study" type="button">Study</button>
+      <button class="text-button" id="open-sources" type="button">Sources &amp; coverage</button>
+    </nav>
   </header>
 
   <main class="page-width">
@@ -72,7 +75,6 @@
             <a id="answer-source" target="_blank" rel="noopener noreferrer">Source</a>
           </div>
           <div class="question-actions">
-            <span class="key-hint"><kbd>1</kbd>–<kbd>4</kbd> to answer</span>
             <button id="skip" class="text-button" type="button">Skip</button>
             <button id="next" class="primary" type="button" hidden>Next question</button>
           </div>
@@ -93,9 +95,25 @@
   </main>
 
   <footer class="site-footer page-width">
-    <span>An unofficial learning game.</span>
     <a href="https://github.com/schwentker/acc-faces">GitHub</a>
   </footer>
+
+  <dialog id="study" aria-labelledby="study-title">
+    <form method="dialog" class="dialog-header">
+      <h2 id="study-title">Study</h2>
+      <button class="secondary" type="submit">Close</button>
+    </form>
+    <div class="dialog-content">
+      <label for="study-search">Search names, roles, companies, or products</label>
+      <input id="study-search" type="search" placeholder="Search the deck" autofocus>
+      <div class="mode-picker" role="group" aria-label="Study deck">
+        <button type="button" data-study="companies" aria-pressed="true">Companies</button>
+        <button type="button" data-study="people" aria-pressed="false">People</button>
+      </div>
+      <p id="study-count" role="status"></p>
+      <div id="study-cards" class="study-cards"></div>
+    </div>
+  </dialog>
 
   <dialog id="sources" aria-labelledby="sources-title">
     <form method="dialog" class="dialog-header">

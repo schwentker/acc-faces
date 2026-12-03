@@ -15,10 +15,12 @@ Each round has 12 questions. On a keyboard, press **1–4** to answer. You can s
 ## Run locally
 
 ```sh
-python3 -m http.server 8000
+npm run dev
 ```
 
-Open [localhost:8000](http://localhost:8000). The game uses static HTML, CSS, and JavaScript and needs no build step, account, or API key. GitHub Pages serves the root of `main`.
+Open [localhost:8000](http://localhost:8000). **Study** opens a searchable reference for company descriptions, logos, people, and roles.
+
+The dev command uses Python 3. The game uses static HTML, CSS, and JavaScript and needs no build step, account, or API key. GitHub Pages serves the root of `main`.
 
 ## Sources and coverage
 
