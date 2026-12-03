@@ -508,7 +508,8 @@ export const people = [
     "kind": "founder",
     "source": "https://councils.forbes.com/profile/Bo-Jiang-CEO-Co-Founder-Lithic/ee29dc88-d34d-4742-8dd1-dcdb1f2eb5a2",
     "photoSource": "https://councils.forbes.com/profile/Bo-Jiang-CEO-Co-Founder-Lithic/ee29dc88-d34d-4742-8dd1-dcdb1f2eb5a2",
-    "portrait": "bo-jiang.webp"
+    "portrait": "bo-jiang.webp",
+    "group": "men"
   },
   {
     "id": "hamish-gunasekara",
@@ -518,7 +519,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.getcatalog.ai/about-us",
     "photoSource": "https://www.getcatalog.ai/about-us",
-    "portrait": "hamish-gunasekara.webp"
+    "portrait": "hamish-gunasekara.webp",
+    "group": "men"
   },
   {
     "id": "dylan-farrell",
@@ -528,7 +530,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.getcatalog.ai/about-us",
     "photoSource": "https://www.getcatalog.ai/about-us",
-    "portrait": "dylan-farrell.webp"
+    "portrait": "dylan-farrell.webp",
+    "group": "men"
   },
   {
     "id": "arjun-bhargava",
@@ -538,7 +541,8 @@ export const people = [
     "kind": "founder",
     "source": "https://rye.com/about-us",
     "photoSource": "https://rye.com/about-us",
-    "portrait": "arjun-bhargava.webp"
+    "portrait": "arjun-bhargava.webp",
+    "group": "men"
   },
   {
     "id": "justin-kan",
@@ -548,7 +552,8 @@ export const people = [
     "kind": "founder",
     "source": "https://rye.com/about-us",
     "photoSource": "https://rye.com/about-us",
-    "portrait": "justin-kan.webp"
+    "portrait": "justin-kan.webp",
+    "group": "men"
   },
   {
     "id": "jamie-quint",
@@ -558,7 +563,8 @@ export const people = [
     "kind": "founder",
     "source": "https://rye.com/about-us",
     "photoSource": "https://rye.com/about-us",
-    "portrait": "jamie-quint.webp"
+    "portrait": "jamie-quint.webp",
+    "group": "men"
   },
   {
     "id": "rodrigo-fernandez-touza",
@@ -568,7 +574,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.crossmint.com/team",
     "photoSource": "https://www.crossmint.com/team",
-    "portrait": "rodrigo-fernandez-touza.webp"
+    "portrait": "rodrigo-fernandez-touza.webp",
+    "group": "men"
   },
   {
     "id": "alfonso-gomez-jordana",
@@ -578,7 +585,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.crossmint.com/team",
     "photoSource": "https://www.crossmint.com/team",
-    "portrait": "alfonso-gomez-jordana.webp"
+    "portrait": "alfonso-gomez-jordana.webp",
+    "group": "men"
   },
   {
     "id": "alexander-schiff",
@@ -588,7 +596,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.ycombinator.com/companies/channel3",
     "photoSource": "https://www.ycombinator.com/companies/channel3",
-    "portrait": "alexander-schiff.webp"
+    "portrait": "alexander-schiff.webp",
+    "group": "men"
   },
   {
     "id": "george-lawrence",
@@ -598,7 +607,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.ycombinator.com/companies/channel3",
     "photoSource": "https://www.ycombinator.com/companies/channel3",
-    "portrait": "george-lawrence.webp"
+    "portrait": "george-lawrence.webp",
+    "group": "men"
   },
   {
     "id": "jonathan-arena",
@@ -608,7 +618,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.southparkcommons.com/companies/new-generation/",
     "photoSource": "https://www.southparkcommons.com/companies/new-generation/",
-    "portrait": "jonathan-arena.webp"
+    "portrait": "jonathan-arena.webp",
+    "group": "men"
   },
   {
     "id": "isha-bhatnagar",
@@ -618,7 +629,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.beltic.com/company",
     "photoSource": "https://www.beltic.com/company",
-    "portrait": "isha-bhatnagar.webp"
+    "portrait": "isha-bhatnagar.webp",
+    "group": "women"
   },
   {
     "id": "mike-allan-pellin",
@@ -628,7 +640,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.beltic.com/company",
     "photoSource": "https://www.beltic.com/company",
-    "portrait": "mike-allan-pellin.webp"
+    "portrait": "mike-allan-pellin.webp",
+    "group": "men"
   },
   {
     "id": "neha-narkhede",
@@ -638,7 +651,8 @@ export const people = [
     "kind": "founder",
     "source": "https://oscilar.com/about-us",
     "photoSource": "https://oscilar.com/about-us",
-    "portrait": "neha-narkhede.webp"
+    "portrait": "neha-narkhede.webp",
+    "group": "women"
   },
   {
     "id": "sachin-kulkarni",
@@ -648,7 +662,8 @@ export const people = [
     "kind": "founder",
     "source": "https://oscilar.com/about-us",
     "photoSource": "https://oscilar.com/about-us",
-    "portrait": "sachin-kulkarni.webp"
+    "portrait": "sachin-kulkarni.webp",
+    "group": "men"
   },
   {
     "id": "nikil-viswanathan",
@@ -658,7 +673,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.alchemy.com/company",
     "photoSource": "https://www.alchemy.com/company",
-    "portrait": "nikil-viswanathan.webp"
+    "portrait": "nikil-viswanathan.webp",
+    "group": "men"
   },
   {
     "id": "joe-lau",
@@ -668,7 +684,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.alchemy.com/company",
     "photoSource": "https://www.alchemy.com/company",
-    "portrait": "joe-lau.webp"
+    "portrait": "joe-lau.webp",
+    "group": "men"
   },
   {
     "id": "vinodh-poyyapakkam",
@@ -678,7 +695,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.coris.ai/official-information-about-coris",
     "photoSource": "https://www.ycombinator.com/companies/coris",
-    "portrait": "vinodh-poyyapakkam.webp"
+    "portrait": "vinodh-poyyapakkam.webp",
+    "group": "men"
   },
   {
     "id": "shyam-maddali",
@@ -688,7 +706,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.coris.ai/official-information-about-coris",
     "photoSource": "https://www.ycombinator.com/companies/coris",
-    "portrait": "shyam-maddali.webp"
+    "portrait": "shyam-maddali.webp",
+    "group": "men"
   },
   {
     "id": "brendan-doyle",
@@ -698,7 +717,8 @@ export const people = [
     "kind": "founder",
     "source": "https://cmspi.com/our-leadership/",
     "photoSource": "https://cmspi.com/our-leadership/",
-    "portrait": "brendan-doyle.webp"
+    "portrait": "brendan-doyle.webp",
+    "group": "men"
   },
   {
     "id": "sunil-singh",
@@ -708,7 +728,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.tallied.io/about-us",
     "photoSource": "https://www.tallied.io/about-us",
-    "portrait": "sunil-singh.webp"
+    "portrait": "sunil-singh.webp",
+    "group": "men"
   },
   {
     "id": "mike-gionfriddo",
@@ -718,7 +739,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.tallied.io/about-us",
     "photoSource": "https://www.tallied.io/about-us",
-    "portrait": "mike-gionfriddo.webp"
+    "portrait": "mike-gionfriddo.webp",
+    "group": "men"
   },
   {
     "id": "dasmer-singh",
@@ -728,7 +750,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.ycombinator.com/companies/allowance",
     "photoSource": "https://foundertrace.com/founders/dasmer-singh/",
-    "portrait": "dasmer-singh.webp"
+    "portrait": "dasmer-singh.webp",
+    "group": "men"
   },
   {
     "id": "ilan-zerbib",
@@ -738,7 +761,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.sapiom.ai/blog/the-next-trillion-agents/",
     "photoSource": "https://www.sapiom.ai/blog/the-next-trillion-agents/",
-    "portrait": "ilan-zerbib.webp"
+    "portrait": "ilan-zerbib.webp",
+    "group": "men"
   },
   {
     "id": "elley-frost",
@@ -748,7 +772,8 @@ export const people = [
     "kind": "founder",
     "source": "https://cmspi.com/people/elley-frost/",
     "photoSource": "https://cmspi.com/people/elley-frost/",
-    "portrait": "elley-frost.webp"
+    "portrait": "elley-frost.webp",
+    "group": "women"
   },
   {
     "id": "adam-behrens",
@@ -758,7 +783,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.prnewswire.com/news-releases/new-gen-launches-to-power-ai-native-commerce-equipping-brands-with-conversational-digital-storefronts-302459784.html",
     "photoSource": "https://cosign.co/etpuisfume",
-    "portrait": "adam-behrens.webp"
+    "portrait": "adam-behrens.webp",
+    "group": "men"
   },
   {
     "id": "vanshika-srivastava",
@@ -768,7 +794,8 @@ export const people = [
     "kind": "devrel",
     "source": "https://luma.com/user/vanshika",
     "photoSource": "https://luma.com/user/vanshika",
-    "portrait": "vanshika-srivastava.webp"
+    "portrait": "vanshika-srivastava.webp",
+    "group": "women"
   },
   {
     "id": "uttam-singh",
@@ -779,7 +806,8 @@ export const people = [
     "source": "https://www.alchemy.com/author/uttam-singh",
     "photoSource": "https://cfp.ducttape.events/ethpragueconf2025/speaker/JL9JYU/",
     "portrait": "uttam-singh.webp",
-    "avatar": true
+    "avatar": true,
+    "group": "men"
   },
   {
     "id": "albina-nikiforova",
@@ -789,7 +817,8 @@ export const people = [
     "kind": "devrel",
     "source": "https://albinanikiforova.com/cv.html",
     "photoSource": "https://albinanikiforova.com/",
-    "portrait": "albina-nikiforova.webp"
+    "portrait": "albina-nikiforova.webp",
+    "group": "women"
   },
   {
     "id": "ryan-hudson",
@@ -799,7 +828,8 @@ export const people = [
     "kind": "founder",
     "source": "https://bigredai.org/startup/zeroclick",
     "photoSource": "https://www.delphi.ai/ryan-hudson",
-    "portrait": "ryan-hudson.webp"
+    "portrait": "ryan-hudson.webp",
+    "group": "men"
   },
   {
     "id": "amir-sarhangi",
@@ -809,7 +839,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.okta.com/blog/company-and-culture/founders-in-focus-amir-sarhangi-ceo-of-skyfire/",
     "photoSource": "https://www.anchorterminal.com/people/amir-sarhangi/",
-    "portrait": "amir-sarhangi.webp"
+    "portrait": "amir-sarhangi.webp",
+    "group": "men"
   },
   {
     "id": "craig-dewitt",
@@ -819,7 +850,8 @@ export const people = [
     "kind": "founder",
     "source": "https://councils.forbes.com/profile/Craig-DeWitt-Co-Founder-Skyfire/5303ffe6-1013-43a1-9c39-547419ebe174",
     "photoSource": "https://councils.forbes.com/profile/Craig-DeWitt-Co-Founder-Skyfire/5303ffe6-1013-43a1-9c39-547419ebe174",
-    "portrait": "craig-dewitt.webp"
+    "portrait": "craig-dewitt.webp",
+    "group": "men"
   },
   {
     "id": "kimberly-shenk",
@@ -829,7 +861,8 @@ export const people = [
     "kind": "founder",
     "source": "https://www.noviconnect.com/our-founders",
     "photoSource": "https://www.noviconnect.com/our-founders",
-    "portrait": "kimberly-shenk.webp"
+    "portrait": "kimberly-shenk.webp",
+    "group": "women"
   },
   {
     "id": "deepak-jain",
@@ -839,7 +872,8 @@ export const people = [
     "kind": "founder",
     "source": "https://wink.cloud/about-us",
     "photoSource": "https://wink.cloud/about-us",
-    "portrait": "deepak-jain.webp"
+    "portrait": "deepak-jain.webp",
+    "group": "men"
   },
   {
     "id": "kristian-portz",
@@ -849,7 +883,8 @@ export const people = [
     "kind": "founder",
     "source": "https://developers.cardano.org/blog/2025-06-24-june/",
     "photoSource": "https://tickets.parisblockchainweek.com/2025/speaker/1637161/kristian-a.-portz",
-    "portrait": "kristian-portz.webp"
+    "portrait": "kristian-portz.webp",
+    "group": "men"
   },
   {
     "id": "klas-back",
@@ -859,7 +894,8 @@ export const people = [
     "kind": "founder",
     "source": "https://pagos.ai/blog/our-first-investment-round",
     "photoSource": "https://tsgpayments.com/executive-interview-series-klas-back-pagos/",
-    "portrait": "klas-back.webp"
+    "portrait": "klas-back.webp",
+    "group": "men"
   },
   {
     "id": "philip-qiu",
@@ -869,7 +905,8 @@ export const people = [
     "kind": "founder",
     "source": "https://theorg.com/org/henry-labs/teams/executive-leadership",
     "photoSource": "https://theorg.com/org/henry-labs/teams/executive-leadership",
-    "portrait": "philip-qiu.webp"
+    "portrait": "philip-qiu.webp",
+    "group": "men"
   },
   {
     "id": "sarthi-borkar",
@@ -880,7 +917,8 @@ export const people = [
     "source": "https://sarthiii.me/",
     "photoSource": "https://github.com/sarthib7",
     "portrait": "sarthi-borkar.webp",
-    "avatar": true
+    "avatar": true,
+    "group": "men"
   },
   {
     "id": "rick-song",
@@ -890,7 +928,8 @@ export const people = [
     "kind": "founder",
     "source": "https://withpersona.com/blog/series-c/",
     "photoSource": "https://www.indexventures.com/perspectives/the-identity-layer-of-the-internet-is-getting-a-makeover-our-50m-series-b-investment-into-persona/",
-    "portrait": "rick-song.webp"
+    "portrait": "rick-song.webp",
+    "group": "men"
   },
   {
     "id": "charles-yeh",
@@ -900,6 +939,40 @@ export const people = [
     "kind": "founder",
     "source": "https://www.anchorterminal.com/people/charles-yeh/",
     "photoSource": "https://www.indexventures.com/perspectives/the-identity-layer-of-the-internet-is-getting-a-makeover-our-50m-series-b-investment-into-persona/",
-    "portrait": "charles-yeh.webp"
+    "portrait": "charles-yeh.webp",
+    "group": "men"
+  },
+  {
+    "id": "sheela-ursal",
+    "name": "Sheela Ursal",
+    "company": "fintech-next",
+    "role": "Founder and CEO",
+    "kind": "founder",
+    "source": "https://fintechnext.com/about/",
+    "photoSource": "https://fintechnext.com/about/",
+    "portrait": "sheela-ursal.webp",
+    "group": "women"
+  },
+  {
+    "id": "yashi-shrestha",
+    "name": "Yashi Shrestha",
+    "company": "novi",
+    "role": "Co-founder and head of chemistry and sustainability",
+    "kind": "founder",
+    "source": "https://www.noviconnect.com/our-founders",
+    "photoSource": "https://www.noviconnect.com/our-founders",
+    "portrait": "yashi-shrestha.webp",
+    "group": "women"
+  },
+  {
+    "id": "friederike-ernst",
+    "name": "Friederike Ernst",
+    "company": "gnosis",
+    "role": "Co-founder",
+    "kind": "founder",
+    "source": "https://www.gnosis.io/blog/ten-years-of-gnosis-from-prediction-markets-to-a-user-owned-open-finance-revolution",
+    "photoSource": "https://dappcon.io/speakers-2026",
+    "portrait": "friederike-ernst.webp",
+    "group": "women"
   }
 ];

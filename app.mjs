@@ -49,10 +49,14 @@ function companyChoices(company) {
 }
 
 function personChoices(person) {
-  const candidates = shuffled(people.filter(candidate => candidate.id !== person.id));
-  const differentCompany = candidates.filter(candidate => candidate.company !== person.company);
-  const others = differentCompany.filter(candidate => candidate.kind === person.kind);
-  const distractors = [...others, ...differentCompany.filter(candidate => candidate.kind !== person.kind)].slice(0, 3);
+  const candidates = shuffled(people.filter(candidate =>
+    candidate.id !== person.id && candidate.group === person.group
+  ));
+  const ranked = candidates.sort((a, b) => (
+    Number(a.company === person.company) - Number(b.company === person.company)
+    || Number(b.kind === person.kind) - Number(a.kind === person.kind)
+  ));
+  const distractors = ranked.slice(0, 3);
   return shuffled([person, ...distractors].map(candidate => ({
     value: candidate.id,
     label: candidate.name,
@@ -71,13 +75,15 @@ function buildDeck(activeMode) {
   const companyDeck = shuffled(companies).map(entry => ({ type: "company", entry }));
   if (activeMode === "companies") return companyDeck.slice(0, ROUND_SIZE);
   const peopleCount = activeMode === "people" ? ROUND_SIZE : ROUND_SIZE / 2;
-  const advocates = shuffled(people.filter(person => person.kind === "devrel"));
-  const leaders = shuffled(people.filter(person => person.kind !== "devrel"));
-  const advocatesInRound = advocates.slice(0, Math.min(2, peopleCount));
-  const personDeck = shuffled([
-    ...advocatesInRound,
-    ...leaders.slice(0, peopleCount - advocatesInRound.length),
-  ]).map(entry => ({ type: "person", entry }));
+  const balancedPeople = ["women", "men"].flatMap(group => {
+    const pool = shuffled(people.filter(person => person.group === group));
+    const advocate = pool.find(person => person.kind === "devrel");
+    const others = pool.filter(person => person !== advocate);
+    return advocate
+      ? [advocate, ...others.slice(0, peopleCount / 2 - 1)]
+      : others.slice(0, peopleCount / 2);
+  });
+  const personDeck = shuffled(balancedPeople).map(entry => ({ type: "person", entry }));
   if (activeMode === "people") return personDeck;
 
   const leadIndex = companyDeck.findIndex(({ entry }) => entry.founding);

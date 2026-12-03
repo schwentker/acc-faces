@@ -10,7 +10,7 @@ An unofficial browser quiz for learning who builds agentic commerce and what the
 - **People** asks you to match a portrait to its name or link a person with a public avatar to their company. The deck includes founders, CEOs, and developer-relations staff.
 - **Companies** shows a company name and logo with four one-sentence descriptions. Pick the description that best fits the company.
 
-Each round has 12 questions. On a keyboard, press **1–4** to answer. You can skip a question, open the source after each answer, or retry missed questions at the end of a round.
+Each round has 12 questions. People questions feature equal numbers of women and men. Portrait questions draw all four choices from the same group. On a keyboard, press **1–4** to answer. You can skip a question, open the source after each answer, or retry missed questions at the end of a round.
 
 ## Run locally
 
