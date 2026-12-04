@@ -230,3 +230,24 @@ dialog::backdrop { background: #100b17bd; }
   .site-nav { gap: .3rem; }
   .site-nav button { padding-inline: .35rem; font-size: .78rem; }
 }
+
+#guided { width: min(830px, calc(100% - 2rem)); }
+#guided-content > * + * { margin-top: .8rem; }
+#guided-content h3, #guided-content h4, .guided-ratings fieldset p { margin-bottom: .35rem; }
+.guided-profile h4 { margin-top: 0; }
+.guided-profile img.guided-portrait { object-fit: cover; }
+#guided-content > .guided-portrait { width: 135px; height: 135px; object-fit: cover; border-radius: 8px; }
+#guided-content > .guided-logo { width: 128px; height: 82px; object-fit: contain; }
+.guided-status { color: var(--muted); }
+.guided-clue { font-size: 1.1rem; }
+.guided-select { display: grid; gap: .35rem; }
+.guided-select select { max-width: 100%; padding: .65rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: inherit; font: inherit; }
+.guided-comparison { display: grid; align-content: start; gap: .5rem; }
+.guided-comparison > p { font-size: .87rem; color: var(--muted); }
+#guided .answer .guided-logo { height: 30px; width: 42px; object-fit: contain; }
+#guided .feedback button { display: block; margin-top: .6rem; }
+.guided-ratings { display: grid; gap: .55rem; }
+.guided-ratings fieldset { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 6px; }
+.guided-ratings legend { color: var(--accent); }
+.guided-rating { display: inline-flex; align-items: center; gap: .3rem; margin: .5rem .7rem .15rem 0; }
+.guided-ratings > button { justify-self: start; }

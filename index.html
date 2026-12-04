@@ -46,6 +46,14 @@
         <button class="secondary mode-card" id="open-flashcards" type="button"><strong>Study Mode</strong><small>Flashcards for the directory</small></button>
       </div>
     </section>
+    <section class="learning-panel" aria-labelledby="guided-study-title">
+      <div class="learning-header"><h2 id="guided-study-title">Guided study</h2></div>
+      <div class="learning-modes">
+        <button class="secondary mode-card" type="button" data-guided="company"><strong>Company by company</strong><small>Learn a product and meet the team</small></button>
+        <button class="secondary mode-card" type="button" data-guided="compare"><strong>Compare companies</strong><small>Tell similar products apart</small></button>
+        <button class="secondary mode-card" type="button" data-guided="meeting"><strong>Practice meeting people</strong><small>Recall a name, role, and talking point</small></button>
+      </div>
+    </section>
     <div class="game" aria-label="Quiz">
       <div class="game-header">
         <div class="round">
@@ -147,6 +155,14 @@
         </div>
       </div>
     </div>
+  </dialog>
+
+  <dialog id="guided" aria-labelledby="guided-title">
+    <form method="dialog" class="dialog-header">
+      <h2 id="guided-title">Guided study</h2>
+      <button class="secondary" type="submit">Close</button>
+    </form>
+    <div id="guided-content" class="dialog-content"></div>
   </dialog>
 
   <dialog id="sources" aria-labelledby="sources-title">

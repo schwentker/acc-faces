@@ -1,3 +1,4 @@
+import { mountGuidedStudy } from "./guided-study.mjs";
 import { modes, profiles, loadProgress, saveProgress, recordAnswer, reviewRank } from "./learning.mjs";
 import { companies, people } from "./data.mjs";
 
@@ -447,7 +448,7 @@ for (const [id, config] of Object.entries(modes)) {
 }
 
 function renderStudyProgress() {
-  const records = Object.values(studyProgress);
+  const records = Object.entries(studyProgress).filter(([id]) => !id.startsWith("guided:")).map(([, record]) => record);
   const reviewed = records.length;
   const learned = records.filter(record => record.box >= 4).length;
   byId("study-progress").textContent = reviewed + " reviewed · " + learned + " learned";
@@ -524,13 +525,14 @@ byId("play-again").addEventListener("click", () => startRound(buildDeck(mode), t
 review.addEventListener("click", () => startRound(shuffled(missed), true));
 byId("open-sources").addEventListener("click", () => sources.showModal());
 document.addEventListener("keydown", event => {
-  if (event.repeat || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || sources.open || study.open || flashcards.open || !results.hidden) return;
+  if (event.repeat || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || sources.open || study.open || flashcards.open || byId("guided").open || !results.hidden) return;
   if (!answered && /^[1-4]$/.test(event.key) && question.choices[Number(event.key) - 1]) {
     event.preventDefault();
     submitAnswer(question.choices[Number(event.key) - 1].value);
   }
 });
 
+mountGuidedStudy({ companies, people, records: () => studyProgress, shuffled });
 renderSources();
 renderStudyProgress();
 startRound(buildDeck(mode), false);

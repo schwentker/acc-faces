@@ -29,3 +29,9 @@ The dev command uses Python 3. The game uses static HTML, CSS, and JavaScript an
 The company deck covers all 61 roster entries, including the eight founding members. The people deck covers members with a publicly sourced role and portrait or profile avatar. The game’s **Sources & coverage** panel and `data.mjs` link to the individual sources. Roles were checked on December 3, 2026.
 
 Company marks and portraits are credited to their published sources. Space Grotesk is bundled under the [SIL Open Font License](assets/space-grotesk-OFL.txt).
+
+### Guided study
+
+- **Company by company** covers every company and uses the directory’s people profiles where available. After a correct product answer, reopening a lesson offers a recall quiz first.
+- **Compare companies** provides five lessons on related products and includes logo and people matching.
+- **Practice meeting people** asks you to recall a name, company, role, and product talking point. Each rating is saved independently so missed details can come up first in future sessions.
