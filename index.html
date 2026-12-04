@@ -17,7 +17,7 @@
       ACC <span>FACES</span>
     </a>
     <nav class="site-nav" aria-label="Game resources">
-      <button class="secondary" id="open-study" type="button">Study</button>
+      <button class="secondary" id="open-study" type="button">Directory and review</button>
       <button class="text-button" id="open-sources" type="button">Sources &amp; coverage</button>
     </nav>
   </header>
@@ -36,6 +36,16 @@
       </div>
     </div>
 
+    <section class="learning-panel" aria-label="People review modes">
+      <div class="learning-header">
+        <h2>People review</h2>
+        <span id="study-progress" role="status"></span>
+        <button id="reset-progress" class="text-button" type="button">Reset study progress</button>
+      </div>
+      <div id="learning-modes" class="learning-modes" role="group" aria-label="People review modes">
+        <button class="secondary mode-card" id="open-flashcards" type="button"><strong>Study Mode</strong><small>Flashcards for the directory</small></button>
+      </div>
+    </section>
     <div class="game" aria-label="Quiz">
       <div class="game-header">
         <div class="round">
@@ -57,6 +67,7 @@
             <span class="reticle reticle-bl" aria-hidden="true"></span>
             <span class="reticle reticle-br" aria-hidden="true"></span>
             <img id="subject-image" class="subject-image" alt="">
+            <p id="text-clue" hidden></p>
             <span id="image-fallback" class="image-fallback" hidden></span>
           </div>
           <div class="subject-caption">
@@ -100,7 +111,7 @@
 
   <dialog id="study" aria-labelledby="study-title">
     <form method="dialog" class="dialog-header">
-      <h2 id="study-title">Study</h2>
+      <h2 id="study-title">Directory and review</h2>
       <button class="secondary" type="submit">Close</button>
     </form>
     <div class="dialog-content">
@@ -110,8 +121,31 @@
         <button type="button" data-study="companies" aria-pressed="true">Companies</button>
         <button type="button" data-study="people" aria-pressed="false">People</button>
       </div>
+      <button class="secondary directory-flashcards" id="directory-flashcards" type="button">Study Mode</button>
       <p id="study-count" role="status"></p>
       <div id="study-cards" class="study-cards"></div>
+    </div>
+  </dialog>
+
+  <dialog id="flashcards" aria-labelledby="flashcard-title">
+    <form method="dialog" class="dialog-header">
+      <h2 id="flashcard-title">Study Mode</h2>
+      <button class="secondary" type="submit">Close</button>
+    </form>
+    <div class="dialog-content flashcard">
+      <p id="flashcard-count"></p>
+      <img id="flashcard-image" alt="">
+      <p id="flashcard-prompt"></p>
+      <button class="primary" id="flip-card" type="button">Reveal answer</button>
+      <div id="flashcard-answer" aria-live="polite" hidden>
+        <h3 id="flashcard-name"></h3>
+        <p id="flashcard-detail"></p>
+        <a id="flashcard-source" target="_blank" rel="noopener noreferrer">Source</a>
+        <div class="result-actions">
+          <button class="secondary" id="review-again" type="button">Review again</button>
+          <button class="primary" id="knew-card" type="button">Knew it</button>
+        </div>
+      </div>
     </div>
   </dialog>
 

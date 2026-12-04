@@ -18,7 +18,7 @@ Each round has 12 questions. People questions feature equal numbers of women and
 npm run dev
 ```
 
-Open [localhost:8000](http://localhost:8000). **Study** opens a searchable reference for company descriptions, logos, people, and roles.
+Open [localhost:8000](http://localhost:8000). **Directory and review** opens a searchable reference for companies and people. **Study Mode** offers people and company flashcards. The six people review modes cover portraits, roles, facts, current work, and schools. Facts, current work, and schools are available for profiles with published details. Quiz answers and flashcard ratings save review progress in the browser.
 
 The dev command uses Python 3. The game uses static HTML, CSS, and JavaScript and needs no build step, account, or API key. GitHub Pages serves the root of `main`.
 

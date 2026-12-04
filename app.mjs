@@ -1,3 +1,4 @@
+import { modes, profiles, loadProgress, saveProgress, recordAnswer, reviewRank } from "./learning.mjs";
 import { companies, people } from "./data.mjs";
 
 const ROUND_SIZE = 12;
@@ -18,6 +19,7 @@ const skip = byId("skip");
 const review = byId("review");
 const sources = byId("sources");
 
+let studyProgress = loadProgress();
 let mode = "mixed";
 let deck = [];
 let cursor = 0;
@@ -48,19 +50,30 @@ function companyChoices(company) {
   return shuffled(choices);
 }
 
-function personChoices(person) {
+function personChoices(person, quizMode = "face-to-name") {
   const candidates = shuffled(people.filter(candidate =>
-    candidate.id !== person.id && candidate.group === person.group
+    candidate.id !== person.id && (quizMode === "school-to-person" || candidate.group === person.group)
+    && (quizMode !== "title-to-face" || (!candidate.avatar && candidate.portrait))
+    && (quizMode !== "school-to-person" || (profiles[candidate.id]?.school && profiles[candidate.id].school !== profiles[person.id].school))
   ));
   const ranked = candidates.sort((a, b) => (
     Number(a.company === person.company) - Number(b.company === person.company)
     || Number(b.kind === person.kind) - Number(a.kind === person.kind)
   ));
-  const distractors = ranked.slice(0, 3);
-  return shuffled([person, ...distractors].map(candidate => ({
-    value: candidate.id,
-    label: candidate.name,
-  })));
+  const options = [];
+  const seen = new Set();
+  for (const candidate of [person, ...ranked]) {
+    const label = quizMode === "face-to-title" ? candidate.role : candidate.name;
+    if (seen.has(label)) continue;
+    seen.add(label);
+    options.push({
+      value: candidate.id,
+      label,
+      imagePath: quizMode === "title-to-face" ? "portraits/" + candidate.portrait : undefined,
+    });
+    if (options.length === 4) break;
+  }
+  return shuffled(options);
 }
 
 function personCompanyChoices(person) {
@@ -71,12 +84,41 @@ function personCompanyChoices(person) {
   }));
 }
 
+function eligibleFor(quizMode) {
+  const { field } = modes[quizMode];
+  return people.filter(person => {
+    if (field && !profiles[person.id]?.[field]) return false;
+    if (!field && (!person.portrait || person.avatar)) return false;
+    if (quizMode === "title-to-face" && people.some(other =>
+      other.id !== person.id && other.company === person.company && other.role === person.role
+    )) return false;
+    return personChoices(person, quizMode).length >= 2;
+  });
+}
+
+const modePools = Object.fromEntries(Object.keys(modes).map(id => [id, eligibleFor(id)]));
+
+function prioritize(entries) {
+  const now = Date.now();
+  return shuffled(entries).sort((a, b) =>
+    reviewRank(studyProgress[a.id], now) - reviewRank(studyProgress[b.id], now)
+  );
+}
+
 function buildDeck(activeMode) {
+  if (modes[activeMode]) {
+    const pool = prioritize(modePools[activeMode]);
+    const women = pool.filter(person => person.group === "women");
+    const men = pool.filter(person => person.group === "men");
+    const order = women.flatMap((person, index) => [person, men[index]].filter(Boolean));
+    order.push(...men.slice(women.length));
+    return shuffled(order.slice(0, ROUND_SIZE)).map(entry => ({ type: "person", entry, quizMode: activeMode }));
+  }
   const companyDeck = shuffled(companies).map(entry => ({ type: "company", entry }));
   if (activeMode === "companies") return companyDeck.slice(0, ROUND_SIZE);
   const peopleCount = activeMode === "people" ? ROUND_SIZE : ROUND_SIZE / 2;
   const balancedPeople = ["women", "men"].flatMap(group => {
-    const pool = shuffled(people.filter(person => person.group === group));
+    const pool = prioritize(people.filter(person => person.group === group));
     const advocate = pool.find(person => person.kind === "devrel");
     const others = pool.filter(person => person !== advocate);
     return advocate
@@ -95,7 +137,7 @@ function buildDeck(activeMode) {
   });
 }
 
-function makeQuestion({ type, entry }) {
+function makeQuestion({ type, entry, quizMode }) {
   if (type === "company") {
     return {
       imagePath: "logos/" + entry.logo,
@@ -107,6 +149,25 @@ function makeQuestion({ type, entry }) {
       explanation: entry.description,
       source: entry.source,
       choices: companyChoices(entry),
+    };
+  }
+
+  if (quizMode) {
+    const config = modes[quizMode];
+    const company = companiesById.get(entry.company);
+    const text = config.field ? profiles[entry.id][config.field]
+      : quizMode === "title-to-face" ? entry.role + " at " + company.name : "";
+    return {
+      text,
+      imagePath: text ? null : "portraits/" + entry.portrait,
+      caption: text ? "" : quizMode === "face-to-title" ? "" : entry.role,
+      label: config.label,
+      correct: entry.id,
+      clue: config.prompt,
+      hint: "",
+      explanation: entry.name + " — " + entry.role + " at " + company.name + ".",
+      source: entry.source,
+      choices: personChoices(entry, quizMode),
     };
   }
 
@@ -147,6 +208,15 @@ function renderChoices() {
     key.textContent = index + 1;
     const label = document.createElement("span");
     label.textContent = choice.label;
+    if (choice.imagePath) {
+      button.setAttribute("aria-label", "Portrait " + (index + 1));
+      const portrait = document.createElement("img");
+      portrait.className = "answer-photo";
+      portrait.alt = "";
+      portrait.src = "./assets/" + choice.imagePath;
+      label.textContent = "";
+      label.append(portrait);
+    }
     button.append(key, label);
     button.addEventListener("click", () => submitAnswer(choice.value));
     return button;
@@ -170,11 +240,15 @@ function renderQuestion(moveFocus) {
   byId("subject-visual").classList.toggle("is-portrait", type === "person" && !entry.avatar);
   byId("subject-visual").classList.toggle("is-avatar", Boolean(entry.avatar));
   fallback.hidden = true;
-  image.hidden = false;
+  image.hidden = !question.imagePath;
+  const clueText = byId("text-clue");
+  clueText.textContent = question.text || "";
+  clueText.hidden = !question.text;
+  byId("subject-visual").classList.toggle("text-clue", Boolean(question.text));
   image.alt = type === "person" ? entry.avatar ? "Public profile avatar" : "Portrait of the quiz subject" : entry.name + " logo";
   const currentQuestion = question;
   image.onerror = () => {
-    if (question !== currentQuestion) return;
+    if (question !== currentQuestion || !question.imagePath) return;
     image.hidden = true;
     fallback.hidden = false;
     if (type === "person" && !entry.avatar && !answered) {
@@ -188,7 +262,7 @@ function renderQuestion(moveFocus) {
     }
     fallback.textContent = entry.name.split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
   };
-  image.src = "./assets/" + question.imagePath;
+  if (question.imagePath) image.src = "./assets/" + question.imagePath;
   renderChoices();
   if (moveFocus) {
     prompt.focus({ preventScroll: true });
@@ -201,11 +275,21 @@ function submitAnswer(value) {
   answered = true;
   questionsPlayed++;
   const correct = value === question.correct;
+  if (value !== null) {
+    recordAnswer(studyProgress, deck[cursor].entry.id, correct);
+    renderStudyProgress();
+  }
   if (correct) tally++;
   else missed.push(deck[cursor]);
   renderHud();
   for (const [index, button] of [...answerList.children].entries()) {
     button.disabled = true;
+    if (question.choices[index].imagePath) {
+      const name = question.choices[index].label;
+      const portrait = button.querySelector("img");
+      portrait.alt = name;
+      button.setAttribute("aria-label", name);
+    }
     const option = question.choices[index].value;
     if (option === question.correct) {
       button.classList.add("correct");
@@ -308,7 +392,7 @@ function renderStudy() {
   const query = searchable(studySearch.value.trim());
   const entries = (isCompany ? companies : people).map(entry => ({
     name: entry.name,
-    detail: isCompany ? entry.description : entry.role + " · " + companiesById.get(entry.company).name,
+    detail: isCompany ? entry.description : [entry.role + " · " + companiesById.get(entry.company).name, ...Object.values(profiles[entry.id] || {})].join(" · "),
     image: isCompany ? "logos/" + entry.logo : "portraits/" + entry.portrait,
     source: entry.source,
   })).filter(entry => searchable(entry.name + " " + entry.detail).includes(query))
@@ -346,6 +430,85 @@ for (const button of studyButtons) {
   });
 }
 
+for (const [id, config] of Object.entries(modes)) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "secondary mode-card";
+  button.dataset.mode = id;
+  button.setAttribute("aria-pressed", "false");
+  const title = document.createElement("strong");
+  title.textContent = config.label;
+  const detail = document.createElement("small");
+  const count = modePools[id].length;
+  detail.textContent = count < 2 ? "Needs 2+ people with this information" : count + " profiles";
+  button.disabled = count < 2;
+  button.append(title, detail);
+  byId("learning-modes").insertBefore(button, byId("open-flashcards"));
+}
+
+function renderStudyProgress() {
+  const records = Object.values(studyProgress);
+  const reviewed = records.length;
+  const learned = records.filter(record => record.box >= 4).length;
+  byId("study-progress").textContent = reviewed + " reviewed · " + learned + " learned";
+}
+
+byId("reset-progress").addEventListener("click", () => {
+  if (!confirm("Reset study progress for all people and companies on this browser?")) return;
+  studyProgress = {};
+  saveProgress(studyProgress);
+  renderStudyProgress();
+});
+
+const flashcards = byId("flashcards");
+let flashDeck = [];
+let flashIndex = 0;
+
+function showFlashcard() {
+  const card = flashDeck[flashIndex];
+  const isPerson = Boolean(card.portrait);
+  byId("flashcard-count").textContent = (flashIndex + 1) + " / " + flashDeck.length;
+  byId("flashcard-image").src = "./assets/" + (isPerson ? "portraits/" + card.portrait : "logos/" + card.logo);
+  byId("flashcard-image").alt = isPerson ? "Profile image" : "Company logo";
+  byId("flashcard-prompt").textContent = isPerson ? "Who is this?" : "What does this company do?";
+  byId("flashcard-name").textContent = card.name;
+  const profile = profiles[card.id] || {};
+  byId("flashcard-detail").textContent = isPerson
+    ? [card.role + " at " + companiesById.get(card.company).name, profile.fact, profile.working, profile.school].filter(Boolean).join(" · ")
+    : card.description;
+  byId("flashcard-source").href = card.source;
+  byId("flashcard-answer").hidden = true;
+  byId("flip-card").hidden = false;
+}
+
+function startFlashcards(entries) {
+  flashDeck = prioritize(entries);
+  flashIndex = 0;
+  showFlashcard();
+  if (study.open) study.close();
+  flashcards.showModal();
+}
+
+byId("open-flashcards").addEventListener("click", () => startFlashcards(people));
+byId("directory-flashcards").addEventListener("click", () => startFlashcards(studyMode === "people" ? people : companies));
+byId("flip-card").addEventListener("click", () => {
+  byId("flashcard-answer").hidden = false;
+  byId("flip-card").hidden = true;
+  byId("knew-card").focus();
+});
+for (const [id, correct] of [["review-again", false], ["knew-card", true]]) {
+  byId(id).addEventListener("click", () => {
+    recordAnswer(studyProgress, flashDeck[flashIndex].id, correct);
+    renderStudyProgress();
+    flashIndex++;
+    if (flashIndex === flashDeck.length) flashcards.close();
+    else {
+      showFlashcard();
+      byId("flip-card").focus();
+    }
+  });
+}
+
 const modeButtons = [...document.querySelectorAll("[data-mode]")];
 for (const button of modeButtons) {
   button.addEventListener("click", () => {
@@ -361,12 +524,13 @@ byId("play-again").addEventListener("click", () => startRound(buildDeck(mode), t
 review.addEventListener("click", () => startRound(shuffled(missed), true));
 byId("open-sources").addEventListener("click", () => sources.showModal());
 document.addEventListener("keydown", event => {
-  if (event.repeat || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || sources.open || study.open || !results.hidden) return;
-  if (!answered && /^[1-4]$/.test(event.key)) {
+  if (event.repeat || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || sources.open || study.open || flashcards.open || !results.hidden) return;
+  if (!answered && /^[1-4]$/.test(event.key) && question.choices[Number(event.key) - 1]) {
     event.preventDefault();
     submitAnswer(question.choices[Number(event.key) - 1].value);
   }
 });
 
 renderSources();
+renderStudyProgress();
 startRound(buildDeck(mode), false);

@@ -208,3 +208,25 @@ dialog::backdrop { background: #100b17bd; }
 .study-card img { width: 64px; height: 64px; object-fit: contain; border-radius: 5px; background: #21192c; }
 .study-card h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
 .study-card p { margin: 0 0 .3rem; }
+
+.learning-panel { margin-bottom: 1.25rem; }
+.learning-header { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; margin-bottom: .55rem; }
+.learning-header h2 { font-size: 1.3rem; }
+#study-progress { color: var(--muted); font-size: .9rem; }
+#reset-progress { margin-left: auto; }
+.learning-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: .5rem; }
+.mode-card { text-align: left; }
+.mode-card small { display: block; margin-top: .25rem; color: var(--muted); font-weight: 400; }
+.mode-card[aria-pressed="true"] { border-color: var(--accent); }
+.mode-card:disabled { cursor: default; opacity: .55; }
+#subject-visual.text-clue { min-height: 150px; padding: 1.25rem; text-align: center; }
+#text-clue { color: var(--accent); font-size: clamp(1.15rem, 2.2vw, 1.65rem); }
+.answer-photo { width: 82px; height: 76px; object-fit: cover; border-radius: 6px; }
+.directory-flashcards { margin: .5rem 0; }
+.flashcard { text-align: center; }
+#flashcard-image { display: block; width: min(100%, 320px); height: 245px; object-fit: contain; margin: 0 auto 1rem; }
+#flashcard-name { margin: .5rem 0; }
+@media (max-width: 460px) {
+  .site-nav { gap: .3rem; }
+  .site-nav button { padding-inline: .35rem; font-size: .78rem; }
+}
