@@ -1,3 +1,4 @@
+import { appendUcpEvidence } from "./ucp-evidence.mjs";
 import { recordAnswer, reviewRank } from "./learning.mjs";
 
 // Each lesson pairs adjacent products. Descriptions and source links come from the directory.
@@ -104,6 +105,7 @@ export function mountGuidedStudy({ companies, people, records, shuffled }) {
     const card = element("article", "", "study-card guided-profile");
     const details = element("div");
     details.append(element("h4", entry.name), element("p", description), source(entry.source));
+    appendUcpEvidence(details, entry.ucp);
     card.append(picture(entry, ""), details);
     return card;
   }
@@ -134,6 +136,7 @@ export function mountGuidedStudy({ companies, people, records, shuffled }) {
           element("p", item.explanation),
           source(item.source)
         );
+        appendUcpEvidence(feedback, item.ucp);
         const next = control(index + 1 === questions.length ? "See results" : "Continue", () => {
           if (index + 1 === questions.length) finish(score + Number(correct));
           else quiz(questions, finish, index + 1, score + Number(correct));
@@ -162,6 +165,7 @@ export function mountGuidedStudy({ companies, people, records, shuffled }) {
       choices: [company, ...alternatives.slice(0, 3)].map(({ id, description }) => ({ id, label: description })),
       explanation: company.description,
       source: company.source,
+      ucp: company.ucp,
     };
   }
 
@@ -243,6 +247,7 @@ export function mountGuidedStudy({ companies, people, records, shuffled }) {
         correct: company.id,
         explanation: company.name + ". " + company.description,
         source: company.source,
+        ucp: company.ucp,
       });
       const person = shuffled(team.filter(entry => portraits.includes(entry)))[0];
       if (person) questions.push({

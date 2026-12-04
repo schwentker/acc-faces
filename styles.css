@@ -251,3 +251,8 @@ dialog::backdrop { background: #100b17bd; }
 .guided-ratings legend { color: var(--accent); }
 .guided-rating { display: inline-flex; align-items: center; gap: .3rem; margin: .5rem .7rem .15rem 0; }
 .guided-ratings > button { justify-self: start; }
+
+.ucp-evidence { min-width: 0; margin-top: .5rem; font-size: .875rem; text-align: start; }
+.ucp-evidence summary { color: var(--accent); font-weight: 600; cursor: pointer; }
+.ucp-evidence p { margin: .4rem 0; }
+.ucp-evidence ul { margin: .25rem 0 .5rem; padding-inline-start: 1.25rem; }

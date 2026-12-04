@@ -7,7 +7,16 @@ export const companies = [
     "description": "It turns merchant product data into structured, up-to-date information that AI shopping systems can use.",
     "source": "https://www.getcatalog.ai/about-us",
     "logo": "catalog.svg",
-    "founding": true
+    "founding": true,
+    "ucp": {
+      "summary": "Catalog says it distributes structured merchant product data to AI platforms through UCP and ACP.",
+      "sources": [
+        {
+          "label": "Catalog product announcement",
+          "url": "https://www.getcatalog.ai/blog/catalog-raises-3m-pre-seed"
+        }
+      ]
+    }
   },
   {
     "id": "henry-labs",
@@ -52,7 +61,20 @@ export const companies = [
     "description": "It offers a searchable cross-retailer product database with pricing, availability, and built-in affiliate commissions.",
     "source": "https://trychannel3.com",
     "logo": "channel-3.webp",
-    "founding": true
+    "founding": true,
+    "ucp": {
+      "summary": "Channel3 runs a public UCP catalog for searching and looking up products across stores.",
+      "sources": [
+        {
+          "label": "Channel3 UCP catalog docs",
+          "url": "https://channel3.ai/docs/ucp/index.md"
+        },
+        {
+          "label": "Public UCP profile",
+          "url": "https://api.trychannel3.com/.well-known/ucp"
+        }
+      ]
+    }
   },
   {
     "id": "new-generation",
@@ -70,7 +92,16 @@ export const companies = [
     "description": "It lets developers place orders from online stores through one universal checkout API.",
     "source": "https://rye.com/blog/skyfire-agentic-commerce-stack",
     "logo": "rye.webp",
-    "founding": true
+    "founding": true,
+    "ucp": {
+      "summary": "Rye says it acts as the UCP participant for merchants that integrate through Rye. Its guide describes the merchant onboarding and Rye API. A public Rye UCP endpoint remains unverified.",
+      "sources": [
+        {
+          "label": "Rye engineering guide",
+          "url": "https://rye.com/blog/how-to-implement-ucp"
+        }
+      ]
+    }
   },
   {
     "id": "cartai",
@@ -78,7 +109,20 @@ export const companies = [
     "group": "checkout",
     "description": "It provides one API that places orders on merchant sites and asks the customer to intervene when necessary.",
     "source": "https://cartai.ai",
-    "logo": "cartai.svg"
+    "logo": "cartai.svg",
+    "ucp": {
+      "summary": "CartAI reports testing UCP catalog search, cart creation, and checkout creation against live Shopify merchants. In the public test report, some checkouts required the buyer to finish on the merchant’s storefront.",
+      "sources": [
+        {
+          "label": "CartAI checkout product page",
+          "url": "https://www.cartai.ai/product/checkouts"
+        },
+        {
+          "label": "CartAI’s Shopify developer thread",
+          "url": "https://community.shopify.dev/t/seeking-guidance-on-complete-checkout-for-agentic-commerce-platform/34484"
+        }
+      ]
+    }
   },
   {
     "id": "satsuma-ai",
@@ -207,7 +251,16 @@ export const companies = [
     "group": "trust",
     "description": "It gives businesses a way to verify incoming AI agents and set rules for what those agents can access.",
     "source": "https://beltic.com/",
-    "logo": "beltic.svg"
+    "logo": "beltic.svg",
+    "ucp": {
+      "summary": "Beltic says its trust layer can evaluate UCP order data alongside identity and authorization signals. A public UCP endpoint or named live deployment remains unverified.",
+      "sources": [
+        {
+          "label": "Beltic protocol guide",
+          "url": "https://www.beltic.com/blog/what-are-agentic-protocols"
+        }
+      ]
+    }
   },
   {
     "id": "persona",

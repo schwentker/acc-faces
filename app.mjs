@@ -1,3 +1,4 @@
+import { appendUcpEvidence } from "./ucp-evidence.mjs";
 import { mountGuidedStudy } from "./guided-study.mjs";
 import { modes, profiles, loadProgress, saveProgress, recordAnswer, reviewRank } from "./learning.mjs";
 import { companies, people } from "./data.mjs";
@@ -150,6 +151,7 @@ function makeQuestion({ type, entry, quizMode }) {
       explanation: entry.description,
       source: entry.source,
       choices: companyChoices(entry),
+      ucp: entry.ucp,
     };
   }
 
@@ -305,6 +307,9 @@ function submitAnswer(value) {
   byId("verdict").textContent = correct ? "Correct" : value === null ? "Skipped" : "Incorrect";
   byId("explanation").textContent = question.explanation;
   byId("answer-source").href = question.source;
+  const evidence = byId("answer-ucp");
+  evidence.replaceChildren();
+  appendUcpEvidence(evidence, question.ucp);
   feedback.hidden = false;
   skip.hidden = true;
   next.textContent = cursor + 1 === deck.length ? "See results" : "Next question";
@@ -396,7 +401,11 @@ function renderStudy() {
     detail: isCompany ? entry.description : [entry.role + " · " + companiesById.get(entry.company).name, ...Object.values(profiles[entry.id] || {})].join(" · "),
     image: isCompany ? "logos/" + entry.logo : "portraits/" + entry.portrait,
     source: entry.source,
-  })).filter(entry => searchable(entry.name + " " + entry.detail).includes(query))
+    ucp: entry.ucp,
+  })).filter(entry => {
+    const evidence = entry.ucp ? " UCP Universal Commerce Protocol " + entry.ucp.summary : "";
+    return searchable(entry.name + " " + entry.detail + evidence).includes(query);
+  })
     .sort((a, b) => a.name.localeCompare(b.name));
 
   byId("study-count").textContent = entries.length ? entries.length + " matching profiles" : "No matching profiles";
@@ -413,6 +422,7 @@ function renderStudy() {
     const detail = document.createElement("p");
     detail.textContent = entry.detail;
     content.append(title, detail, link("Source", entry.source));
+    appendUcpEvidence(content, entry.ucp);
     card.append(photo, content);
     return card;
   }));
@@ -478,6 +488,9 @@ function showFlashcard() {
     ? [card.role + " at " + companiesById.get(card.company).name, profile.fact, profile.working, profile.school].filter(Boolean).join(" · ")
     : card.description;
   byId("flashcard-source").href = card.source;
+  const evidence = byId("flashcard-ucp");
+  evidence.replaceChildren();
+  appendUcpEvidence(evidence, card.ucp);
   byId("flashcard-answer").hidden = true;
   byId("flip-card").hidden = false;
 }
